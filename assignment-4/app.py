@@ -33,9 +33,6 @@ def update(label):
         if checked[i] == True:
             place = data[data["location"] == locations[i]]
 
-            if time != "All Times":
-                place = place[place["time"] == time]
-
             values = []
 
             for t in times:
@@ -44,7 +41,13 @@ def update(label):
 
             graph1.plot(times, values, marker="o", color=colors[i], label=locations[i])
 
+            if time != "All Times":
+                place = place[place["time"] == time]
+
             graph2.scatter(place["occupancy_percentage"], place["noise_score"], color=colors[i])
+
+    if time != "All Times" and True in checked:
+        graph1.axvline(time, color="gray", linestyle="--")
 
     graph1.set_title("Occupancy by Location and Time")
     graph1.set_xlabel("Time")
