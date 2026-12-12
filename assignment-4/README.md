@@ -46,3 +46,50 @@ Pier Room had an average occupancy of 50% while Library 2nd Floor had 77.5%. Als
 
 ### Unanswered Question
 One thing I still wonder is if these patterns would be different depending on the day of the week or during exam weeks. I dont really have enough data to answer that right now and would need to collect more data on different days.
+
+## Task 3:
+### Assignment 1
+So originally my main idea was to find out which study spaces at UIC were better to study in and at what times. I collected 24 observations from four different locations and looked at things like occupancy, noise, study activity and outlet availability. I also made a few sketches of how I could show this data.
+
+![Original Sketch](../image1.jpeg)
+
+### Assignment 2
+For Assignment 2 I started making actual graphs using Python and Matplotlib. After exploring the data I decided to focus more on occupancy and how it changes throughout the day. One problem I noticed was that some of the lines were overlapping which made comparing locations a bit harder. So I also tried separating them into four smaller graphs.
+
+![Updated Design](../task6_it2.png)
+
+### Assignment 3
+For Assignment 3 I went back to the original line graph but added checkboxes so users could hide locations.
+
+![Interactive Version](../interactive.png)
+
+I tested both the static and interactive versions with 10 participants. Both versions had 100% accuracy but the average time went from 15.45 seconds to 9.95 seconds with the interactive version. This made me realize that sometimes showing less information can actually make a graph more useful depending on what the user is looking for.
+
+### Assignment 4
+For this assignment I decided to keep the interactive graph but also add the scatter plot and make both graphs work together. I also added the option to select different times.
+
+![Final Version](final.png)
+
+So compared to where I started in Assignment 1, I went from just looking at which places were crowded to also being able to explore how occupancy and noise relate at different locations and times. Overall I think the biggest thing I learned was that just showing the data is not always enough. How the data is shown and how the user can interact with it also makes a difference.
+
+## Task 4:
+### Challenge 1:
+So one thing I had to figure out was how to make the checkboxes work with both graphs. Before in Assignment 3 I only had to hide or show lines on one graph but now I had two different graphs. So what I did was make an update function that clears both graphs and draws them again depending on what the user selects. I also made both the checkboxes and time buttons use the same function. From this I learned how to make multiple graphs work together using the same controls.
+
+### Challenge 2:
+Another problem I ran into was that whenever I selected a specific time the lines on the first graph would disappear and only the points would be left. This was happening because I was filtering the data before making both graphs. So there was only one point left for each location and there was no line connecting them anymore. So to fix this I changed where the time filtering happened and added a dashed line showing the selected time instead.
+![Updated Time Selection](filter_time.png)
+
+So now I can still see how occupancy changes throughout the day while looking at a specific time. This made me realize that sometimes removing information from a graph can actually make it less useful. Both of these changes were made in app.py. The changes to the time filtering can also be seen in my commit history.
+
+### Individual Contribution
+I worked individually on this project throughout all four assignments from collecting the data to making the graphs, doing the evaluation and making the final visualization.
+
+## Running the Code
+Make sure Python, pandas and matplotlib are installed.
+
+Go into the assignment-4 folder and run: python3 app.py
+
+Once the window opens you can use the checkboxes to select locations and the buttons to select different times of the day.
+
+If pandas and matplotlib are not installed run: python3 -m pip install pandas matplotlib
